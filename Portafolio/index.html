@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AV | Antonio Valdes</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <h1 class="logo">Antonio Valdes</h1>
+      <nav class="nav">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="inicio" class="hero" data-bg-images="assets/renders/av/cancha/c.png,assets/renders/av/habitacion/h1.png,assets/renders/sustain/biblioteca/bi.png,
+   assets/renders/VR/estacion/m1.png,assets/renders/VR/carro/carro.png">
+   <div class="container">
+        <div class="hero-content">
+      <h2>Modelos 3D</h2>
+             <p>Creando mundos, personajes, objetos con detalle y pasion.</p>
+              <a href="#proyectos" class="btn">Ver mi trabajo</a>
+            </div>
+    <div class="visualization-placeholder"></div>
+  </div>
+</section>
+
+  <section id="proyectos" class="proyectos">
+    <div class="container">
+      <h2>Mis Proyectos</h2>
+      <div class="galeria" id="galeria">
+        </div>
+    </div>
+  </section>
+
+  <section id="sobre-mi" class="sobre-mi">
+    <div class="container">
+      <h2>Sobre mí</h2>
+      <p>
+        Soy un apasionado modelador 3D principalemnte creación de activos para aplicaciones interactivas y visualización arquitectónica. 
+        Utilizo herramientas como Maya para dar vida a mis ideas.
+      </p>
+      <p>
+        Me encanta el detalle y la textura detrás de cada modelo.
+      </p>
+    </div>
+  </section>
+
+  <section id="contacto" class="contacto">
+    <div class="container contacto-flex">
+        <div class="contacto-info">
+        <h2>Contáctame</h2>
+        <p>¡Colaboremos!</p>
+        <div class="contacto-img">
+        <img src="assets/image/contac.png" alt="Antonio Valdes" />
+        </div>
+        <div class="redes-vertical">
+            <a href="https://github.com/antoniovt200223-netizen" target="_blank">
+            <span class="icon-github"></span> GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/antonio-valdes-521091388" target="_blank">
+            <span class="icon-linkedin"></span> LinkedIn
+            </a>
+            <a href="https://www.instagram.com/antonio_27dl?igsh=MTlzZjd3bTBxeTN4ZA%3D%3D&utm_source=qr" target="_blank">
+            <span class="icon-instagram"></span> Instagram
+            </a>
+            <a href="mailto:antoniovt200223@gmail.com">
+            <span class="icon-mail"></span> Email
+            </a>
+        </div>
+        </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Antonio Valdes. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <div id="imagen-ampliada-modal">
+      <span class="close-full-img">&times;</span>
+      <img id="full-img-view" src="" alt="Imagen ampliada">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

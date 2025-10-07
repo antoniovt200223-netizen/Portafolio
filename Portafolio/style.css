@@ -1,0 +1,784 @@
+/* Reset y variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #e3f0ff;
+            --color-secondary: #b3cfff;
+            --color-accent: #6ec1e4;
+            --color-glass: rgba(179, 207, 255, 0.45);
+            --color-light: #f6fbff;
+            --color-dark: #2a3a4e;
+            --font-main: 'Montserrat', sans-serif;
+            --shadow-neon: 0 0 12px #b3cfff, 0 0 24px #6ec1e4;
+            --bg-hero-opacity: 0.15; /* Nueva variable para controlar opacidad */
+        }
+
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: #2a3a4e;
+            background: linear-gradient(135deg, #e3f0ff 0%, #b3cfff 100%);
+            padding-top: 80px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism container */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 2rem;
+            background: var(--color-glass);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(107, 111, 117, 0.18);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            border: 1px solid rgba(179, 207, 255, 0.18);
+        }
+
+        /* Header */
+        .header {
+            background: rgba(227, 240, 255, 0.95);
+            box-shadow: 0 2px 20px #b3cfff44;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--color-accent);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem ;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            letter-spacing: 2px;
+            /* text-shadow: var(--shadow-neon); */
+            transition: color 0.3s;
+        }
+        .logo:hover {
+            color: var(--color-dark);
+            text-shadow: 0 0 24px #b3cfff, 0 0 48px #6ec1e4;
+        }
+
+        .nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+        }
+
+        .nav a:hover {
+            background: var(--color-accent);
+            color: #fff;
+            box-shadow: var(--shadow-neon);
+        }
+
+        /* Hero (MODIFICADO para layout en 2 columnas: 40% izquierda / 60% derecha) */
+        .hero {
+            background: linear-gradient(135deg, #e3f0ff 0%, #6ec1e4 100%);
+            color: var(--color-dark);
+            /* Importante: Se remueve text-align: center; */
+            text-align: left; 
+            padding: 8rem 0 4rem; /* Padding vertical ajustado */
+            border-radius: 0 0 40px 40px;
+            box-shadow: 0 8px 32px 0 #b3cfff44;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Contenedor del fondo (MODIFICADO: Ahora solo cubre el 60% de la derecha) */
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            /* Inicia en el 40% del ancho para cubrir solo la columna derecha */
+            left: 40%; 
+            width: 60%; 
+            height: 100%;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            opacity: var(--bg-hero-opacity); 
+            filter: blur(3px); 
+            z-index: 0;
+            pointer-events: none;
+            transition: background-image 0.8s ease-in-out; 
+        }
+        .hero[data-bg-images]::before {
+            background-image: var(--hero-background-image, none);
+        }
+
+        /* El contenedor principal se convierte en el Flexbox de dos columnas */
+        .hero .container {
+            display: flex;
+            align-items: center; /* Centra verticalmente los elementos */
+            justify-content: space-between;
+            padding: 0; /* Se elimina el padding para que el hero-content lo maneje */
+            background: transparent;
+            box-shadow: none;
+            position: relative; 
+            z-index: 1; /* Asegura que el contenido esté sobre el fondo */
+        }
+
+        /* NUEVA CLASE PARA EL CONTENIDO (Columna Izquierda: 40%) */
+        .hero-content {
+            /* Proporción: 40% para el contenido */
+            flex: 0 0 40%; 
+            max-width: 40%;
+            padding: 4rem 2rem;
+            text-align: left;
+        }
+        
+        /* CLASE PARA LA VISUALIZACIÓN (Columna Derecha: 60%) */
+        .visualization-placeholder {
+            /* Proporción: 60% para la visualización/renders */
+            flex: 0 0 60%;
+            max-width: 60%;
+            height: 1px; /* Para que Flex lo respete, aunque el fondo lo provee ::before */
+        }
+        
+        /* Se anulan los estilos de centrado de texto */
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 0 16px #b3cfff;
+            z-index: 1;
+            position: relative;
+            text-align: left;
+        }
+
+        /* Se anulan los estilos de centrado de texto */
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            z-index: 1;
+            position: relative;
+            text-align: left;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--color-dark);
+            color: var(--color-accent);
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-neon);
+            border: 2px solid var(--color-accent);
+            transition: background 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn:hover {
+            background: var(--color-accent);
+            color: #fff;
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 0 32px #b3cfff, 0 0 64px #6ec1e4;
+        }
+
+        /* Proyectos */
+        .proyectos {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #e3f0ff 60%, #b3cfff 100%);
+            border-radius: 40px;
+            margin-top: 3rem;
+        }
+
+        .proyectos h2 {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 2.3rem;
+            color: var(--color-accent);
+            text-shadow: 0 0 12px #b3cfff;
+            letter-spacing: 2px;
+        }
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .proyecto {
+            background: rgba(179, 207, 255, 0.7);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 24px #b3cfff22;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1.5px solid var(--color-accent);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .proyecto:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 0 32px #b3cfff, 0 0 64px #6ec1e4;
+            animation: float 1.2s infinite;
+        }
+
+        .proyecto img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            filter: drop-shadow(0 0 12px #b3cfffaa);
+            transition: filter 0.3s;
+        }
+
+        .proyecto:hover img {
+            filter: drop-shadow(0 0 32px #6ec1e4cc) brightness(1.1);
+        }
+
+        .proyecto .info {
+            padding: 1.2rem;
+            color: var(--color-dark);
+        }
+
+        .proyecto h3 {
+            margin-bottom: 0.5rem;
+            color: var(--color-accent);
+            font-size: 1.3rem;
+            text-shadow: 0 0 8px #b3cfff;
+        }
+
+        /* Sobre mí */
+        .sobre-mi {
+            padding: 5rem 0;
+            background: rgba(179, 207, 255, 0.25);
+            border-radius: 40px;
+            margin-top: 3rem;
+        }
+
+        .sobre-mi h2,
+        .contacto h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--color-accent);
+            text-shadow: 0 0 10px #b3cfff;
+            letter-spacing: 2px;
+        }
+
+        .sobre-mi p {
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+            text-align: center;
+            font-size: 1.15rem;
+            color: var(--color-dark);
+            background: rgba(227, 240, 255, 0.3);
+            padding: 1.2rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px #b3cfff11;
+        }
+
+        /* Contacto */
+        .contacto-flex {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5rem;
+            flex-wrap: wrap;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contacto-img {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 0 0 350px;
+            margin-top: 2.5rem;
+        }
+
+        .contacto-img img {
+            width: 341px;
+            height: 341px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 0 32px #b3cfff55;
+            border: 6px solid var(--color-accent);
+            background: #fff;
+        }
+
+        .contacto-info {
+            flex: 1;
+            min-width: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contacto-info h2,
+        .contacto-info p {
+            text-align: center;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .redes-vertical {
+            display: flex;
+            flex-direction: row;
+            gap: 2rem;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2.5rem;
+            width: 100%;
+        }
+
+        .redes-vertical a {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            color: var(--color-accent);
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: color 0.3s, text-shadow 0.3s, transform 0.3s;
+            text-shadow: 0 0 12px #b3cfff;
+            position: relative;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            justify-content: center;
+        }
+
+        .redes-vertical a:hover {
+            color: var(--color-dark);
+            text-shadow: 0 0 32px #b3cfff, 0 0 64px #6ec1e4;
+            transform: scale(1.12);
+            background: rgba(179, 207, 255, 0.18);
+        }
+
+        .redes-vertical .icon-github:before,
+        .redes-vertical .icon-linkedin:before,
+        .redes-vertical .icon-instagram:before,
+        .redes-vertical .icon-mail:before {
+            font-size: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-dark);
+            color: var(--color-accent);
+            text-align: center;
+            padding: 2rem 0 1rem;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            border-top: 2px solid var(--color-accent);
+            box-shadow: 0 -2px 20px #b3cfff44;
+        }
+
+        /* Animaciones sutiles */
+        @keyframes float {
+            0% { transform: translateY(0);}
+            50% { transform: translateY(-10px);}
+            100% { transform: translateY(0);}
+        }
+        .proyecto:hover {
+            animation: float 1.2s infinite;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .contacto-flex {
+                max-width: 98vw;
+                gap: 2.5rem;
+            }
+            .contacto-img img {
+                width: 220px;
+                height: 220px;
+            }
+        }
+        @media (max-width: 900px) {
+            
+            /* AJUSTE RESPONSIVE: Apilamos las columnas en pantallas medianas/pequeñas */
+            .hero .container {
+                flex-direction: column; 
+                padding: 2rem 0;
+            }
+            .hero-content,
+            .visualization-placeholder {
+                flex: 0 0 100%;
+                max-width: 100%;
+                padding: 0 1rem;
+                text-align: center;
+            }
+            .hero h2,
+            .hero p {
+                text-align: center;
+            }
+            .hero::before {
+                left: 0; 
+                width: 100%;
+            }
+            .visualization-placeholder {
+                /* Añadimos un poco de espacio en la parte superior para que la imagen se vea sobre el fondo */
+                height: 200px;
+            }
+            
+            /* Otros ajustes */
+            .contacto-flex {
+                flex-direction: column;
+                gap: 2rem;
+                align-items: center;
+            }
+            .contacto-img img {
+                width: 160px;
+                height: 160px;
+            }
+            .contacto-info {
+                min-width: 180px;
+            }
+            .redes-vertical a {
+                font-size: 1.1rem;
+                gap: 0.7rem;
+                padding: 0.3rem 0.7rem;
+            }
+            .redes-vertical .icon-github:before,
+            .redes-vertical .icon-linkedin:before,
+            .redes-vertical .icon-instagram:before,
+            .redes-vertical .icon-mail:before {
+                font-size: 1.3rem;
+            }
+            .galeria {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+            }
+            .nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            .hero {
+                padding: 8rem 0 4rem;
+                border-radius: 0 0 24px 24px;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .container {
+                padding: 1rem 0;
+                border-radius: 12px;
+            }
+            .proyectos,
+            .sobre-mi,
+            .contacto {
+                border-radius: 24px;
+                margin-top: 2rem;
+                padding: 2.5rem 0;
+            }
+            .galeria {
+                grid-template-columns: 1fr;
+            }
+            /* Modal Responsive */
+            #modal-proyectos .entregables-list {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: center;
+            }
+        }
+        @media (max-width: 500px) {
+            .logo {
+                font-size: 1.2rem;
+            }
+            .hero h2 {
+                font-size: 1.3rem;
+            }
+            .btn {
+                font-size: 1rem;
+                padding: 0.7rem 1.5rem;
+            }
+        }
+        @media (max-width: 700px) {
+            .contacto-flex {
+                flex-direction: column;
+                gap: 2rem;
+                align-items: center;
+                max-width: 98vw;
+            }
+            .contacto-img img {
+                width: 110px;
+                height: 110px;
+            }
+            .contacto-info {
+                width: 100%;
+                min-width: unset;
+            }
+            .redes-vertical {
+                align-items: center;
+                width: 100%;
+                gap: 1rem;
+            }
+        }
+        
+        /*
+        ========================================================
+        CSS ESENCIAL DEL MODAL Y ENTREGABLES
+        ========================================================
+        */
+        #modal-proyectos {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(42, 58, 78, 0.85);
+        }
+        .modal-content {
+            position: relative;
+            z-index: 10;
+            background: #fff;
+            border-radius: 18px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 1000px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2.5rem;
+            color: var(--color-accent);
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .modal-galeria {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+        .modal-thumb {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            flex-shrink: 0;
+            transition: border 0.2s;
+        }
+        .modal-thumb.selected {
+            border-color: var(--color-accent);
+        }
+        .modal-preview {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        .preview-float {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            background: #f8f8f8;
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .modal-preview img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        /* Estilos de Entregables e Imágenes */
+        #modal-proyectos .entregables-list {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        #modal-proyectos .entregable-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            border-radius: 12px;
+            padding: 1rem 0.5rem;
+            transition: box-shadow 0.2s, background 0.2s;
+            border: 2px solid transparent;
+        }
+        #modal-proyectos .entregable-item.selected {
+            background: #e3f0ff;
+            box-shadow: 0 0 24px #6ec1e4aa;
+            border: 2px solid #6ec1e4;
+            animation: floatModal 2.2s;
+        }
+        #modal-proyectos .entregable-item span {
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+            color: #2a3a4e;
+            font-size: 1.1rem;
+        }
+        #modal-proyectos .entregable-portada {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            background: #f6fbff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px #b3cfff44;
+            transition: box-shadow 0.2s;
+        }
+        #modal-proyectos .entregable-item.selected .entregable-portada {
+            box-shadow: 0 0 32px #6ec1e4cc;
+        }
+        
+        /* Ampliado de Entregable */
+        #modal-proyectos .entregable-ampliado-container {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 10001;
+            background: none;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        #modal-proyectos .entregable-ampliado-bg {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(42,58,78,0.7);
+            z-index: 1;
+        }
+        #modal-proyectos .entregable-ampliado {
+            position: relative;
+            z-index: 2;
+            background: #fff;
+            border-radius: 18px;
+            padding: 2rem 2rem 1.5rem 2rem;
+            box-shadow: 0 8px 32px 0 #b3cfff88;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #modal-proyectos .entregable-ampliado .cerrar-ampliado {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            color: #6ec1e4;
+            cursor: pointer;
+            font-weight: bold;
+            transition: color 0.2s;
+            z-index: 3;
+        }
+        #modal-proyectos .entregable-ampliado .cerrar-ampliado:hover {
+            color: #2a3a4e;
+        }
+
+        /* Estilos de las miniaturas de renders dentro del modal ampliado */
+        .renders-list img {
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer; 
+        }
+        .renders-list img:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 16px var(--color-accent);
+        }
+
+        /*
+        ========================================================
+        NUEVO MODAL DE IMAGEN A PANTALLA COMPLETA
+        ========================================================
+        */
+        #imagen-ampliada-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Fondo para el área circundante (negro transparente) */
+            background: rgba(0, 0, 0, 0.9);
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            z-index: 20000; 
+        }
+
+        #imagen-ampliada-modal img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 10px;
+            /* Añadido para simular el "lienzo" blanco */
+            padding: 10px;
+            background-color: var(--color-light); /* o #fff */
+            /* Sombra ajustada */
+            box-shadow: 0 0 40px rgba(110, 193, 228, 0.8), 0 0 10px rgba(0, 0, 0, 0.5); 
+            transition: transform 0.3s;
+        }
+
+        #imagen-ampliada-modal .close-full-img {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 20001;
+            text-shadow: 0 0 10px #b3cfff;
+            transition: color 0.3s, transform 0.3s;
+        }
+        #imagen-ampliada-modal .close-full-img:hover {
+            color: var(--color-accent);
+            transform: rotate(90deg);
+        }
+
+        @keyframes floatModal {
+            0% { transform: translateY(0);}
+            50% { transform: translateY(-18px);}
+            100% { transform: translateY(0);}
+        }
+        @media (max-width: 600px) {
+            #modal-proyectos .entregable-ampliado img {
+                width: 90vw !important;
+                height: 45vw !important;
+                min-width: 180px;
+                min-height: 180px;
+            }
+        }
